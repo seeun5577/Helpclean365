@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f47721">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=4">
+<title>헬프클린365 현장조사 · 견적 관리 v4.9</title>
+<style>
+:root{
+  --orange:#f47721;--orange-soft:#fff3ea;--navy:#18324b;--bg:#f4f6f9;
+  --line:#dfe4ea;--muted:#647080;--danger:#b42318;--ok:#067647;--ok-bg:#ecfdf3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;color:#17212b;line-height:1.45}
+header{background:#fff;border-bottom:2px solid var(--orange);padding:10px 14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(24,50,75,.06)}
+.brand-bar{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-logo{height:38px;width:auto;max-width:190px;object-fit:contain;display:block}
+.brand-fallback{font-weight:900;font-size:19px;color:var(--orange);letter-spacing:-.5px;display:none}
+.brand-sub{font-size:12px;color:var(--navy);font-weight:700;text-align:right}
+.brand-sub small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+main{max-width:960px;margin:auto;padding:12px 12px 96px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 6px rgba(20,40,59,.04)}
+h2{font-size:16px;margin:0 0 8px;color:var(--navy);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+h3{font-size:13.5px;margin:14px 0 6px;color:var(--navy)}
+label{font-size:12px;color:var(--muted);display:block;margin:5px 0 3px;font-weight:600}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd2da;border-radius:9px;background:#fff;font:inherit;font-size:13.5px;min-width:0;color:#17212b}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,119,33,.15)}
+textarea{min-height:66px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button{border:0;border-radius:10px;padding:10px 12px;background:var(--orange);color:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:opacity .15s}
+button:hover{opacity:.92}button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:#edf0f4;color:#243447}
+button.dark{background:var(--navy);color:#fff}
+button.outline{background:#fff;color:var(--navy);border:1px solid #cbd2da}
+button.danger{background:#fee4e2;color:var(--danger)}
+button.small{padding:6px 10px;font-size:12px;border-radius:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:110px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;-webkit-overflow-scrolling:touch}
+.tab{white-space:nowrap;background:#eef1f5;color:#334155;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700}
+.tab.active{background:var(--orange);color:#fff}
+.tab.done{border:1px solid #86efac}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:#fafbfc;color:#243447;font-size:12.5px;font-weight:600;cursor:pointer}
+.checks label:has(input:checked){background:var(--orange-soft);border-color:var(--orange);color:#b54708}
+.checks input{width:auto;margin:0;accent-color:var(--orange)}
+.badge{font-size:11px;padding:3px 8px;border-radius:20px;background:#edf0f4;color:#475467;font-weight:700}
+.badge.good{background:var(--ok-bg);color:var(--ok)}
+.badge.orange{background:var(--orange-soft);color:#c2410c}
+.badge.navy{background:#e8eef5;color:var(--navy)}
+.dyn-item{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.dyn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0}
+.dyn-head b{font-size:13px;color:var(--navy)}
+.size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.list-card{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin:8px 0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.list-card:hover{border-color:var(--orange);background:#fffcf9}
+.list-info{flex:1;min-width:180px;cursor:pointer}
+.list-info b{font-size:15px;color:var(--navy);display:block}
+.list-info span{font-size:12px;color:var(--muted)}
+.summary-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi.highlight{background:var(--orange-soft);border-color:var(--orange)}
+.kpi small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.kpi b{font-size:16px;color:var(--navy)}
+.table-wrap{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:7px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#f4f6f9;color:var(--navy);font-weight:700;white-space:nowrap}
+tfoot th,tfoot td{background:var(--orange-soft);font-weight:800;color:var(--navy);border-top:2px solid var(--orange)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.floorline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mini-inp{padding:6px 7px;font-size:12.5px;border-radius:7px;width:82px;text-align:right}
+.rate-inp{padding:6px 7px;font-size:12.5px;border-radius:7px;width:105px;text-align:right}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));z-index:10}
+footer .inner{max-width:960px;margin:auto;display:flex;gap:7px}
+footer button{flex:1;padding:10px 8px;font-size:13px}
+.print-only-header{display:none}
+.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:600;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@page{
+  size:A4 portrait;
+  margin:14mm 12mm 16mm 12mm;
+  @bottom-center{
+    content:counter(page)"/"counter(pages);
+    font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:9.5pt;
+    color:#475467;
+  }
+}
+@page :first{
+  @bottom-center{content:none;}
+}
+@media print{
+  header,footer,.no-print{display:none!important}
+  body{background:#fff;font-size:10pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #94a3b8;border-radius:4px;padding:10px 12px;margin:0;break-inside:auto}
+  .print-only-header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--orange);padding-bottom:6px;margin-bottom:10px;break-after:avoid}
+  .print-only-header .brand-logo{height:30px;max-width:150px}
+  .print-only-header b{font-size:13pt!important}
+  h2{font-size:12pt;margin:0 0 6px;break-after:avoid}
+  h3{font-size:10.5pt;margin:10px 0 4px;break-after:avoid}
+  p{margin:0 0 6px!important;font-size:10pt}
+  .muted{font-size:9pt!important}
+  .summary-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;margin:8px 0!important;break-inside:avoid}
+  .kpi{padding:6px 8px!important;border-radius:6px!important}
+  .kpi small{font-size:8.5pt!important}
+  .kpi b{font-size:11pt!important}
+  .table-wrap{margin:4px 0 8px!important;overflow:visible}
+  table{font-size:9.5pt;width:100%;border-collapse:collapse}
+  thead{display:table-header-group}
+  tr{break-inside:avoid}
+  th,td{padding:4px 6px!important;line-height:1.3;border:1px solid #cbd5e1;word-break:keep-all}
+  tfoot th,tfoot td{padding:5px 6px!important;background:#fff3ea!important}
+  .floorline{padding:5px 0!important;font-size:10pt!important}
+  .mini-inp,.rate-inp{border:0;background:transparent;padding:0;width:auto;font-size:9.5pt}
+  #summaryContent > div[style*="margin-top:14px"]{margin-top:10px!important;padding:8px 10px!important;font-size:9.5pt!important;line-height:1.35!important;break-inside:avoid}
+  .print-page-note{display:block;margin-top:8px;text-align:right;font-size:8.5pt;color:#647080}
+}
+.print-page-note{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-bar">
+    <div>
+      <img class="brand-logo" src="./icon-512.png?v=4" alt="헬프클린365 로고" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="brand-fallback">헬프클린365</span>
+    </div>
+    <div class="brand-sub">현장 조사 · 견적 관리 v4.9<small id="headerClient">고객사 리스트 / 현장 선택</small></div>
+  </div>
+</header>
+
+<main>
+<div class="print-only-header">
+  <div>
+    <img class="brand-logo" src="./icon-512.png?v=4" alt="헬프클린365 로고" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="brand-fallback">헬프클린365</span>
+  </div>
+  <div style="text-align:right">
+    <b style="color:#18324b;font-size:15px" id="printTitle">현장 조사 요약서</b>
+    <div class="muted" id="printMeta"></div>
+  </div>
+</div>
+
+<!-- 1. 홈: 고객 리스트 & 새 현장 시작 -->
+<section id="view-home">
+  <div class="card">
+    <div class="row">
+      <h2>저장된 고객사 현장 리스트</h2>
+      <span class="badge navy" id="clientCountBadge">0개 업체</span>
+    </div>
+    <input id="searchClients" placeholder="업체명, 담당자, 주소로 검색..." style="margin-bottom:8px">
+    <div id="clientList"></div>
+    <div class="actions" style="margin-top:10px">
+      <button class="secondary small" id="exportAllBtn">전체 데이터 백업(JSON)</button>
+      <button class="outline small" id="importAllBtn">백업 불러오기</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>새 현장 조사 시작</h2>
+    <div class="grid">
+      <div><label>업체명 *</label><input id="company" placeholder="예: (주)OOO / OO초등학교"></div>
+      <div><label>담당자</label><input id="manager" placeholder="담당자명"></div>
+      <div><label>연락처</label><input id="phone" type="tel" placeholder="010-0000-0000"></div>
+      <div><label>이메일</label><input id="email" type="email" placeholder="name@example.com"></div>
+      <div><label>현장 주소</label><input id="address" placeholder="현장 주소"></div>
+      <div><label>조사 담당자</label><input id="inspector" placeholder="팀장/담당자"></div>
+    </div>
+    <h3>건물 형태</h3>
+    <div class="checks">
+      <label><input type="radio" name="building" value="single" checked> 단층</label>
+      <label><input type="radio" name="building" value="multi"> 다층</label>
+    </div>
+    <div id="floorCountWrap" class="hidden" style="margin-top:6px">
+      <label>총 조사 층수 (조사 중에도 층 추가 가능)</label>
+      <input id="floorCount" type="number" min="1" max="100" value="3">
+    </div>
+    <div class="actions" style="margin-top:14px">
+      <button id="startBtn">새 현장 조사 시작</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 층별 현장 조사 작업 공간 (모든 대분류 상단 + 추가 구조) -->
+<section id="view-workspace" class="hidden">
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0" id="wsCompanyTitle">층별 현장 조사</h2>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="badge good" id="progress">0/1층 저장</span>
+        <button class="secondary small" id="addFloorBtn">+ 층 추가</button>
+        <button class="danger small" id="delFloorBtn">층 삭제</button>
+      </div>
+    </div>
+    <div class="tabs" id="floorTabs"></div>
+    <div class="grid">
+      <div><label>건물명</label><input id="buildingName" placeholder="본관"></div>
+      <div><label>층명</label><input id="floorName" placeholder="예: 8층 / 지하1층"></div>
+    </div>
+    <div class="muted" id="floorHint" style="margin-top:6px"></div>
+  </div>
+
+  <!-- 1) 바닥 · 왁스 · 카페트 (다중 추가, 최신이 위로) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">바닥 · 왁스 · 카페트 <span class="badge navy" id="floorItemsBadge">0건</span></h2>
+      <button class="small" id="addFloorItemBtn">+ 바닥 구역 추가</button>
+    </div>
+    <p class="muted" style="margin:4px 0 6px">한 층에 왁스·세척·카페트가 여러 구역이면 <b>+ 바닥 구역 추가</b>로 각각 넣으세요. 새 항목은 <b>바로 위</b>에 생성됩니다.</p>
+    <div id="floorItemsList"></div>
+  </div>
+
+  <!-- 2) 의자 세척 (단일 견적 분리, 다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">의자 세척 <span class="badge orange">단일 견적</span> <span class="badge navy" id="chairBadge">0개</span></h2>
+      <button class="small" id="addChairBtn">+ 의자 세척 추가</button>
+    </div>
+    <div id="chairList"></div>
+  </div>
+
+  <!-- 3) 일반 집기류 (다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">일반 집기류 <span class="badge navy" id="furnitureBadge">0건</span></h2>
+      <button class="small" id="addFurnitureBtn">+ 집기류 추가</button>
+    </div>
+    <div id="furnitureList"></div>
+  </div>
+
+  <!-- 4) 파티션 (다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">파티션 <span class="badge navy" id="partitionBadge">0개</span></h2>
+      <button class="small" id="addPartitionBtn">+ 파티션 추가</button>
+    </div>
+    <div id="partitionList"></div>
+  </div>
+
+  <!-- 5) 창문 · 유리 청소 (다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">창문 · 유리 청소 <span class="badge navy" id="windowBadge">0개</span></h2>
+      <button class="small" id="addWindowBtn">+ 창문·유리 추가</button>
+    </div>
+    <div id="windowList"></div>
+  </div>
+
+  <!-- 6) 천장 · 벽면 (다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">천장 · 벽면 <span class="badge navy" id="ceilwallBadge">0건</span></h2>
+      <button class="small" id="addCeilwallBtn">+ 천장·벽면 추가</button>
+    </div>
+    <div id="ceilwallList"></div>
+  </div>
+
+  <!-- 6-1) 탕비실 (다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">탕비실 <span class="badge navy" id="pantryBadge">0건</span></h2>
+      <button class="small" id="addPantryBtn">+ 탕비실 추가</button>
+    </div>
+    <p class="muted" style="margin:4px 0 6px">싱크대·냉장고(2도어/4도어)·전자레인지·기타 메모를 추가할 수 있습니다. (실가동 7.5시간/일 기준 소수점 인원 산출)</p>
+    <div id="pantryList"></div>
+  </div>
+
+  <!-- 7) 화장실 (다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">화장실 <span class="badge navy" id="toiletCountBadge">0곳</span></h2>
+      <button class="small" id="addToiletBtn">+ 화장실 추가</button>
+    </div>
+    <div id="toiletList"></div>
+  </div>
+
+  <!-- 8) 에어컨 청소 (다중 추가 + 방 구분/차단기 메모) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">에어컨 청소 <span class="badge navy" id="acCountBadge">0대</span></h2>
+      <button class="small" id="addAcBtn">+ 에어컨 추가</button>
+    </div>
+    <p class="muted" style="margin:4px 0 6px">기종·제조사·청소구분별 수량과 <b>방 구분/차단기 메모</b>를 입력할 수 있습니다.</p>
+    <div id="acList"></div>
+  </div>
+
+  <!-- 9) 실외기 (다중 추가) -->
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">실외기 <span class="badge navy" id="outdoorBadge">0대</span></h2>
+      <button class="small" id="addOutdoorBtn">+ 실외기 추가</button>
+    </div>
+    <div id="outdoorList"></div>
+  </div>
+
+  <!-- 층별 특이사항 -->
+  <div class="card">
+    <h2>현장 특이사항 (이 층)</h2>
+    <textarea id="floorNotes" placeholder="오염 상태, 가구 이동, 작업 시간, 주차, 출입 및 안전 조건 등"></textarea>
+  </div>
+
+  <div class="card no-print">
+    <div class="actions">
+      <button class="secondary" id="prevBtn">이전 층</button>
+      <button id="saveNextBtn">저장 후 다음 층</button>
+    </div>
+    <div class="actions" style="margin-top:8px">
+      <button class="dark" id="summaryBtn">한 장 요약서 보기</button>
+      <button class="secondary" id="saveBtn">현재 층 저장</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 최종 요약 (체크/입력된 항목만 노출, 바닥 개별합계 + 바닥 총합 포함) -->
+<section id="view-summary" class="hidden">
+  <div class="card">
+    <div class="row">
+      <h2>최종 현장 조사 한 장 요약</h2>
+      <span class="badge good">입력된 항목만 표시</span>
+    </div>
+    <div id="summaryContent"></div>
+    <div class="actions no-print" style="margin-top:14px">
+      <button id="backEdit" class="secondary">층별 수정</button>
+      <button id="copySummaryBtn" class="outline">텍스트 복사</button>
+      <button id="exportClientHtmlBtn" class="outline">고객 첨부용 파일(HTML)</button>
+      <button id="printBtn">견적 범위 안내서 인쇄 / PDF</button>
+      <button id="adminBtn" class="dark">관리자 인원·원가 산출</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 관리자 모드: 청소별 인원 자동 산출 + 직무별 일당 + 원가 손익 -->
+<section id="view-admin" class="hidden">
+  <div class="card">
+    <div class="row">
+      <h2>관리자 전용 · 청소별 인원 자동 산출 & 원가 분석</h2>
+      <span class="badge orange">내부용</span>
+    </div>
+    <p class="muted" style="margin:0 0 8px">현장 조사 값을 바탕으로 청소별 권장 인원을 자동 계산합니다. <b>투입 인원</b>과 <b>1인 일당(직무별)</b>을 직접 수정해 원가를 세밀하게 시뮬레이션하세요.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>청소 항목</th>
+            <th>현장 물량 / 기준</th>
+            <th class="num">산출 인원</th>
+            <th class="num">투입(명)</th>
+            <th class="num">일당(원)</th>
+            <th class="num">인건비 소계</th>
+          </tr>
+        </thead>
+        <tbody id="adminLinesBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">인건비 합계 (식대 별도)</td>
+            <td class="num" id="admAutoTotal">0.0명</td>
+            <td class="num" id="admActualTotal">0명</td>
+            <td class="num">-</td>
+            <td class="num" id="admLaborSum">0원</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="actions no-print" style="margin:8px 0 12px">
+      <button class="secondary small" id="resetAutoWorkersBtn">자동 산출 인원(0.5단위 반올림)으로 초기화</button>
+      <button class="outline small" id="autoQuoteBtn">입력 마진율 기준 견적가 자동 적용</button>
+    </div>
+
+    <h3>추가 비용 및 견적 손익</h3>
+    <div class="grid three">
+      <div><label>1인 식대 (원)</label><input id="mealRate" type="number" min="0" value="16000"></div>
+      <div><label>약품비 (원)</label><input id="chemicalCost" type="number" min="0" value="0"></div>
+      <div><label>장비비 (원)</label><input id="equipmentCost" type="number" min="0" value="0"></div>
+      <div><label>차량·유류비 (원)</label><input id="vehicleCost" type="number" min="0" value="0"></div>
+      <div><label>기타 비용 (원)</label><input id="otherCost" type="number" min="0" value="0"></div>
+      <div><label>목표 마진율 (%)</label><input id="targetMargin" type="number" min="0" max="95" step="0.5" value="38"></div>
+      <div style="grid-column:1/-1"><label>견적 공급가 (원)</label><input id="quotePrice" type="number" min="0" value="0"></div>
+    </div>
+
+    <div class="card" style="background:#f8fafc;margin-top:12px">
+      <div class="floorline"><span>총 인건비 (직무별 합계)</span><b id="resLabor">0원</b></div>
+      <div class="floorline"><span>총 식대 (<span id="resWorkersCnt">0</span>명 × 식대)</span><b id="resMeal">0원</b></div>
+      <div class="floorline"><span>부자재·장비·차량·기타 비용</span><b id="resExtra">0원</b></div>
+      <div class="floorline" style="font-size:15px"><span><b>총 원가</b></span><b id="resTotalCost" style="color:var(--navy)">0원</b></div>
+      <div class="floorline"><span>예상 이익</span><b id="resProfit">0원</b></div>
+      <div class="floorline"><span>이익률</span><b id="resMargin">0%</b></div>
+      <div class="floorline" style="margin-top:4px;padding-top:10px;border-top:1px dashed #cbd2da"><span>견적 공급가 (VAT 별도)</span><b id="resQuoteSupply" style="color:var(--navy)">0원</b></div>
+      <div class="floorline"><span>부가세 (VAT 10%)</span><b id="resQuoteTax" style="color:var(--muted)">0원</b></div>
+      <div class="floorline" style="border-bottom:0;font-size:15px"><span><b>총 견적 금액 (부가세 포함)</b></span><b id="resQuoteVat" style="color:var(--orange)">0원</b></div>
+    </div>
+
+    <div class="actions no-print" style="margin-top:10px">
+      <button id="backSummaryFromAdmin" class="secondary">요약서로</button>
+      <button id="saveAdminBtn">원가 설정 저장</button>
+      <button id="printQuoteBtn" class="dark">원가·견적표 인쇄</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="no-print">
+  <div class="inner">
+    <button class="secondary" id="homeFoot">고객 리스트</button>
+    <button class="secondary" id="workFoot">현장 조사</button>
+    <button class="secondary" id="summaryFoot">한 장 요약</button>
+    <button id="saveFoot">저장</button>
+  </div>
+</footer>
+
+<script>
+const STORAGE_KEY = "hc365_clients_v4_9";
+const PREV_KEY = "hc365_clients_v2";
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const num = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+const FLOOR_KINDS = ["왁스코팅", "바닥세척", "카페트"];
+const WAX_TYPES = ["박리+왁스", "세척+왁스", "덧칠"];
+const FLOOR_MATERIALS = ["데코타일", "디럭스/아스타일", "포쉐린/폴리싱", "석재/테라조", "에폭시/콘크리트", "기타"];
+const CARPET_METHODS = ["건식", "습식", "건+습식"];
+const SOILS = ["하", "중", "상"];
+const CHAIR_TYPES = ["사무용 패브릭/메쉬", "임원용/가죽", "회의실/보조", "혼합"];
+const PARTITION_TYPES = ["패브릭", "유리", "아크릴"];
+const WINDOW_TYPES = ["창틀만", "유리만", "창틀+유리", "외부유리 고소작업"];
+const SIZES = ["S", "M", "L"];
+const TOILET_ZONES = ["남자", "여자", "장애인", "공용", "기타"];
+const AC_TYPES = ["1WAY", "2WAY", "4WAY", "삼성 360도", "벽걸이", "스탠드", "창문형", "기타"];
+const AC_BRANDS = ["삼성", "엘지", "캐리어", "기타"];
+const AC_WORKS = ["분해 세척", "필터 청소만"];
+const OUTDOOR_TYPES = ["S 소형", "M 중소형", "L 중형", "XL 중대형", "XXL 대형(항온·항습)"];
+
+const DEFAULT_RATES = {
+  waxVacant: 160000, waxOcc: 160000, floorwash: 160000, carpet: 160000,
+  chairWash: 160000, furniture: 160000, partition: 160000, window: 160000,
+  windowHigh: 250000, ceilwall: 160000, pantry: 160000, toilet: 160000, ac: 160000, outdoor: 160000
+};
+
+let clients = [];
+let activeId = null;
+let currentFloorIdx = 0;
+
+function toast(msg){
+  const old = document.querySelector(".toast"); if(old) old.remove();
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 1900);
+}
+
+function newFloor(name){
+  return {
+    name: name || "1층",
+    building: "본관",
+    saved: false,
+    floorItems: [],   // { kind, area, sub, method, soil, vacant, note }
+    chairItems: [],   // { qty, type, soil, note }
+    furnitureItems: [], // { area, desks, scope, note }
+    partitionItems: [], // { type, s, m, l, note }
+    windowItems: [],  // { type, s, m, l, note }
+    ceilwallItems: [], // { target, area, tags, note }
+    pantryItems: [],   // { sink, fridge2, fridge4, microwave, note }
+    toilets: [],      // { zone, label, seats, urinals, basins, note }
+    acs: [],          // { type, brand, work, qty, note }
+    outdoors: [],     // { size, qty, note }
+    notes: ""
+  };
+}
+
+function loadClients(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(PREV_KEY);
+    clients = raw ? JSON.parse(raw) : [];
+    if(!Array.isArray(clients)) clients = [];
+    clients.forEach(c => {
+      if(!c.admin) c.admin = {};
+      if(!Array.isArray(c.floors)) c.floors = [newFloor("단층")];
+      c.floors = c.floors.map(f => Object.assign(newFloor(f.name), f));
+    });
+  } catch(_){ clients = []; }
+}
+
+function persistClients(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clients)); }
+  catch(_){ alert("저장 공간이 부족하거나 브라우저 저장이 차단되었습니다."); }
+}
+
+function getProject(){ return clients.find(c => c.id === activeId) || null; }
+function currentFloor(){
+  const p = getProject(); if(!p || !p.floors.length) return null;
+  currentFloorIdx = Math.max(0, Math.min(currentFloorIdx, p.floors.length - 1));
+  return p.floors[currentFloorIdx];
+}
+function autoSave(){
+  const p = getProject(); if(!p) return;
+  p.updatedAt = new Date().toISOString();
+  persistClients();
+}
+
+function showView(id){
+  ["view-home","view-workspace","view-summary","view-admin"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  const p = getProject();
+  $("headerClient").textContent = p ? `${p.meta.company || "업체명 미입력"} · ${p.floors.length}개 층` : "고객사 리스트 / 현장 선택";
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+/* 1. 홈 고객사 리스트 */
+function renderClientList(){
+  const q = ($("searchClients").value || "").trim().toLowerCase();
+  const list = $("clientList"); list.textContent = "";
+  const sorted = [...clients].sort((a,b) => (b.updatedAt||"").localeCompare(a.updatedAt||""));
+  const filtered = sorted.filter(c => {
+    const m = c.meta || {};
+    return !q || [m.company, m.manager, m.address, m.phone].some(x => (x||"").toLowerCase().includes(q));
+  });
+  $("clientCountBadge").textContent = `${clients.length}개 업체`;
+  if(!filtered.length){
+    list.innerHTML = `<p class="muted">${clients.length ? "검색 결과가 없습니다." : "아직 저장된 고객사가 없습니다. 아래에서 새 현장 조사를 시작해 보세요."}</p>`;
+    return;
+  }
+  filtered.forEach(c => {
+    const m = c.meta || {};
+    const dt = (c.updatedAt || m.created || "").slice(0,10);
+    const card = document.createElement("div"); card.className = "list-card";
+    const info = document.createElement("div"); info.className = "list-info";
+    info.innerHTML = `<b>${esc(m.company || "업체명 미입력")}</b><span>${esc(m.manager||"담당자 미입력")} · ${c.floors.length}개 층 · ${esc(m.address||"주소 미입력")} · 최근 ${esc(dt)}</span>`;
+    info.onclick = () => { activeId = c.id; currentFloorIdx = 0; loadFloorUI(); showView("view-workspace"); };
+    const btns = document.createElement("div"); btns.style.display = "flex"; btns.style.gap = "5px";
+    const bSum = document.createElement("button"); bSum.className = "outline small"; bSum.textContent = "요약";
+    bSum.onclick = e => { e.stopPropagation(); activeId = c.id; currentFloorIdx = 0; renderSummary(); showView("view-summary"); };
+    const bAdm = document.createElement("button"); bAdm.className = "secondary small"; bAdm.textContent = "원가";
+    bAdm.onclick = e => { e.stopPropagation(); activeId = c.id; currentFloorIdx = 0; renderAdmin(); showView("view-admin"); };
+    const bDel = document.createElement("button"); bDel.className = "danger small"; bDel.textContent = "삭제";
+    bDel.onclick = e => {
+      e.stopPropagation();
+      if(confirm(`"${m.company || "업체명 미입력"}" 현장을 삭제할까요?`)){
+        clients = clients.filter(x => x.id !== c.id);
+        if(activeId === c.id) activeId = null;
+        persistClients(); renderClientList(); toast("삭제했습니다.");
+      }
+    };
+    btns.append(bSum, bAdm, bDel);
+    card.append(info, btns); list.appendChild(card);
+  });
+}
+
+/* 2. 층 탭 & 각 섹션 동적 렌더러 (새 항목은 항상 배열 맨 위 unshift!) */
+function renderTabs(){
+  const p = getProject(), tabs = $("floorTabs"); tabs.textContent = "";
+  if(!p) return;
+  p.floors.forEach((f,i) => {
+    const b = document.createElement("button");
+    b.className = `tab ${i===currentFloorIdx?"active":""} ${f.saved?"done":""}`;
+    b.textContent = f.name || `${i+1}층`;
+    b.onclick = () => { collectMetaUI(); autoSave(); currentFloorIdx = i; loadFloorUI(); };
+    tabs.appendChild(b);
+  });
+  const done = p.floors.filter(x => x.saved).length;
+  $("progress").textContent = `${done}/${p.floors.length}층 저장`;
+}
+
+function renderFloorItems(f){
+  const box = $("floorItemsList"); box.textContent = "";
+  $("floorItemsBadge").textContent = `${f.floorItems.length}건`;
+  f.floorItems.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    const subOpts = it.kind === "왁스코팅" ? WAX_TYPES : it.kind === "바닥세척" ? FLOOR_MATERIALS : CARPET_METHODS;
+    const subLbl = it.kind === "왁스코팅" ? "작업 구분" : it.kind === "바닥세척" ? "바닥 재질" : "청소 방식";
+    el.innerHTML = `
+      <div class="dyn-head"><b>바닥 구역 #${f.floorItems.length - i} (${esc(it.kind)})</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid four">
+        <div><label>종류</label><select data-f="kind">${FLOOR_KINDS.map(o=>`<option ${it.kind===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>면적 (평)</label><input type="number" min="0" step="0.1" data-f="area" value="${esc(it.area)}" placeholder="0"></div>
+        <div><label>${subLbl}</label><select data-f="sub"><option value="">선택</option>${subOpts.map(o=>`<option ${it.sub===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>오염도</label><select data-f="soil"><option value="">선택</option>${SOILS.map(o=>`<option ${it.soil===o?"selected":""}>${o}</option>`).join("")}</select></div>
+      </div>
+      <div class="grid" style="margin-top:6px;align-items:center">
+        <div class="checks"><label><input type="checkbox" data-f="vacant" ${it.vacant?"checked":""}> 공실 여부</label></div>
+        <div><input data-f="note" value="${esc(it.note)}" placeholder="구역명/특이사항 (예: 로비, 회의실)"></div>
+      </div>`;
+    el.querySelector("[data-del]").onclick = () => { f.floorItems.splice(i,1); autoSave(); renderFloorItems(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      const k = inp.dataset.f;
+      it[k] = inp.type === "checkbox" ? inp.checked : inp.value;
+      autoSave();
+      if(k === "kind"){ it.sub = ""; renderFloorItems(f); }
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderChairs(f){
+  const box = $("chairList"); box.textContent = "";
+  const tot = f.chairItems.reduce((s,x)=>s+num(x.qty),0);
+  $("chairBadge").textContent = `${tot}개`;
+  f.chairItems.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>의자 세척 #${f.chairItems.length - i}</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid four">
+        <div><label>수량 (개)</label><input type="number" min="0" data-f="qty" value="${esc(it.qty)}" placeholder="0"></div>
+        <div><label>의자 종류</label><select data-f="type"><option value="">선택</option>${CHAIR_TYPES.map(o=>`<option ${it.type===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>오염도</label><select data-f="soil"><option value="">선택</option>${SOILS.map(o=>`<option ${it.soil===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>위치/메모</label><input data-f="note" value="${esc(it.note)}" placeholder="예: 대회의실"></div>
+      </div>`;
+    el.querySelector("[data-del]").onclick = () => { f.chairItems.splice(i,1); autoSave(); renderChairs(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      it[inp.dataset.f] = inp.value;
+      $("chairBadge").textContent = `${f.chairItems.reduce((s,x)=>s+num(x.qty),0)}개`;
+      autoSave();
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderFurnitures(f){
+  const box = $("furnitureList"); box.textContent = "";
+  $("furnitureBadge").textContent = `${f.furnitureItems.length}건`;
+  f.furnitureItems.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>집기류 #${f.furnitureItems.length - i}</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid four">
+        <div><label>대상 면적 (평)</label><input type="number" min="0" step="0.1" data-f="area" value="${esc(it.area)}" placeholder="100평당 0.5명"></div>
+        <div><label>책상 대략(개)</label><input type="number" min="0" data-f="desks" value="${esc(it.desks)}" placeholder="0"></div>
+        <div><label>범위</label><select data-f="scope"><option value="공용부만" ${it.scope==="공용부만"?"selected":""}>공용부만</option><option value="개인책상 포함" ${it.scope==="개인책상 포함"?"selected":""}>개인책상 포함</option><option value="의자 먼지제거 포함" ${it.scope==="의자 먼지제거 포함"?"selected":""}>의자 먼지제거 포함</option></select></div>
+        <div><label>기타 메모</label><input data-f="note" value="${esc(it.note)}" placeholder="캐비닛/테이블 등"></div>
+      </div>`;
+    el.querySelector("[data-del]").onclick = () => { f.furnitureItems.splice(i,1); autoSave(); renderFurnitures(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => { it[inp.dataset.f] = inp.value; autoSave(); });
+    box.appendChild(el);
+  });
+}
+
+function renderPartitions(f){
+  const box = $("partitionList"); box.textContent = "";
+  const tot = f.partitionItems.reduce((s,x)=>s+num(x.s)+num(x.m)+num(x.l),0);
+  $("partitionBadge").textContent = `${tot}개`;
+  f.partitionItems.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>파티션 #${f.partitionItems.length - i} (${esc(it.type)})</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid four">
+        <div><label>재질 타입</label><select data-f="type">${PARTITION_TYPES.map(o=>`<option ${it.type===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>S (개)</label><input type="number" min="0" data-f="s" value="${esc(it.s)}" placeholder="0"></div>
+        <div><label>M (개)</label><input type="number" min="0" data-f="m" value="${esc(it.m)}" placeholder="0"></div>
+        <div><label>L (개)</label><input type="number" min="0" data-f="l" value="${esc(it.l)}" placeholder="0"></div>
+      </div>
+      <div style="margin-top:6px"><input data-f="note" value="${esc(it.note)}" placeholder="위치/특이사항 메모"></div>`;
+    el.querySelector("[data-del]").onclick = () => { f.partitionItems.splice(i,1); autoSave(); renderPartitions(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      it[inp.dataset.f] = inp.value;
+      $("partitionBadge").textContent = `${f.partitionItems.reduce((s,x)=>s+num(x.s)+num(x.m)+num(x.l),0)}개`;
+      autoSave();
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderWindows(f){
+  const box = $("windowList"); box.textContent = "";
+  const tot = f.windowItems.reduce((s,x)=>s+num(x.s)+num(x.m)+num(x.l),0);
+  $("windowBadge").textContent = `${tot}개`;
+  f.windowItems.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>창문·유리 #${f.windowItems.length - i} (${esc(it.type)})</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid four">
+        <div><label>청소 타입</label><select data-f="type">${WINDOW_TYPES.map(o=>`<option ${it.type===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>S (개)</label><input type="number" min="0" data-f="s" value="${esc(it.s)}" placeholder="0"></div>
+        <div><label>M (개)</label><input type="number" min="0" data-f="m" value="${esc(it.m)}" placeholder="0"></div>
+        <div><label>L (개)</label><input type="number" min="0" data-f="l" value="${esc(it.l)}" placeholder="0"></div>
+      </div>
+      <div style="margin-top:6px"><input data-f="note" value="${esc(it.note)}" placeholder="위치/특이사항 메모 (예: 외벽, 안전줄 필요)"></div>`;
+    el.querySelector("[data-del]").onclick = () => { f.windowItems.splice(i,1); autoSave(); renderWindows(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      it[inp.dataset.f] = inp.value;
+      $("windowBadge").textContent = `${f.windowItems.reduce((s,x)=>s+num(x.s)+num(x.m)+num(x.l),0)}개`;
+      autoSave();
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderCeilwalls(f){
+  const box = $("ceilwallList"); box.textContent = "";
+  $("ceilwallBadge").textContent = `${f.ceilwallItems.length}건`;
+  f.ceilwallItems.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>천장·벽면 #${f.ceilwallItems.length - i}</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid three">
+        <div><label>구분</label><select data-f="target"><option ${it.target==="천장"?"selected":""}>천장</option><option ${it.target==="벽면"?"selected":""}>벽면</option><option ${it.target==="천장+벽면"?"selected":""}>천장+벽면</option></select></div>
+        <div><label>면적 (평)</label><input type="number" min="0" step="0.1" data-f="area" value="${esc(it.area)}" placeholder="200평당 0.5명"></div>
+        <div><label>작업 내용</label><input data-f="note" value="${esc(it.note)}" placeholder="먼지/거미줄/얼룩 등"></div>
+      </div>`;
+    el.querySelector("[data-del]").onclick = () => { f.ceilwallItems.splice(i,1); autoSave(); renderCeilwalls(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => { it[inp.dataset.f] = inp.value; autoSave(); });
+    box.appendChild(el);
+  });
+}
+
+function renderPantries(f){
+  const box = $("pantryList"); box.textContent = "";
+  const items = f.pantryItems || [];
+  $("pantryBadge").textContent = `${items.length}건`;
+  items.forEach((it, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>탕비실 #${items.length - i}</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid four">
+        <div><label>싱크대 (개)</label><input type="number" min="0" data-f="sink" value="${esc(it.sink||"")}" placeholder="0"></div>
+        <div><label>냉장고 2도어 (대)</label><input type="number" min="0" data-f="fridge2" value="${esc(it.fridge2||"")}" placeholder="0"></div>
+        <div><label>냉장고 4도어 (대)</label><input type="number" min="0" data-f="fridge4" value="${esc(it.fridge4||"")}" placeholder="0"></div>
+        <div><label>전자레인지 (대)</label><input type="number" min="0" data-f="microwave" value="${esc(it.microwave||"")}" placeholder="0"></div>
+      </div>
+      <div style="margin-top:6px"><input data-f="note" value="${esc(it.note||"")}" placeholder="위치/특이사항 메모 (예: 정수기, 커피머신, 배수 상태)"></div>`;
+    el.querySelector("[data-del]").onclick = () => { items.splice(i,1); autoSave(); renderPantries(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => { it[inp.dataset.f] = inp.value; autoSave(); });
+    box.appendChild(el);
+  });
+}
+
+function renderToilets(f){
+  const box = $("toiletList"); box.textContent = "";
+  $("toiletCountBadge").textContent = `${f.toilets.length}곳`;
+  f.toilets.forEach((t, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>화장실 #${f.toilets.length - i} (${esc(t.label || t.zone)})</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid three">
+        <div><label>구분</label><select data-f="zone">${TOILET_ZONES.map(o=>`<option ${t.zone===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>위치/이름</label><input data-f="label" value="${esc(t.label)}" placeholder="예: 본관 동쪽"></div>
+        <div><label>대변기 (칸)</label><input type="number" min="0" data-f="seats" value="${esc(t.seats)}" placeholder="0"></div>
+        <div><label>소변기 (개)</label><input type="number" min="0" data-f="urinals" value="${esc(t.urinals)}" placeholder="0"></div>
+        <div><label>세면대 (개)</label><input type="number" min="0" data-f="basins" value="${esc(t.basins)}" placeholder="0"></div>
+        <div><label>특이사항</label><input data-f="note" value="${esc(t.note)}" placeholder="오염/칸막이 등"></div>
+      </div>`;
+    el.querySelector("[data-del]").onclick = () => { f.toilets.splice(i,1); autoSave(); renderToilets(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      t[inp.dataset.f] = inp.value; autoSave();
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderAcs(f){
+  const box = $("acList"); box.textContent = "";
+  $("acCountBadge").textContent = `${f.acs.reduce((s,a)=>s+num(a.qty),0)}대`;
+  f.acs.forEach((a, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>에어컨 #${f.acs.length - i}</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid four">
+        <div><label>기종(품명)</label><select data-f="type">${AC_TYPES.map(o=>`<option ${a.type===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>제조사</label><select data-f="brand">${AC_BRANDS.map(o=>`<option ${a.brand===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>청소 구분</label><select data-f="work">${AC_WORKS.map(o=>`<option ${a.work===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div><label>수량 (대)</label><input type="number" min="0" data-f="qty" value="${esc(a.qty)}" placeholder="0"></div>
+      </div>
+      <div style="margin-top:6px"><label>기타 메모 (방 구분 / 차단기 위치 등)</label><input data-f="note" value="${esc(a.note||"")}" placeholder="예: 301호~303호, 복도 분전반 2번 차단기"></div>`;
+    el.querySelector("[data-del]").onclick = () => { f.acs.splice(i,1); autoSave(); renderAcs(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      a[inp.dataset.f] = inp.value;
+      $("acCountBadge").textContent = `${f.acs.reduce((s,x)=>s+num(x.qty),0)}대`;
+      autoSave();
+    });
+    box.appendChild(el);
+  });
+}
+
+function renderOutdoors(f){
+  const box = $("outdoorList"); box.textContent = "";
+  $("outdoorBadge").textContent = `${f.outdoors.reduce((s,x)=>s+num(x.qty),0)}대`;
+  f.outdoors.forEach((o, i) => {
+    const el = document.createElement("div"); el.className = "dyn-item";
+    el.innerHTML = `
+      <div class="dyn-head"><b>실외기 #${f.outdoors.length - i}</b><button class="danger small" data-del="${i}">삭제</button></div>
+      <div class="grid three">
+        <div><label>규격</label><select data-f="size">${OUTDOOR_TYPES.map(t=>`<option ${o.size===t?"selected":""}>${t}</option>`).join("")}</select></div>
+        <div><label>수량 (대)</label><input type="number" min="0" data-f="qty" value="${esc(o.qty)}" placeholder="0"></div>
+        <div><label>위치/메모</label><input data-f="note" value="${esc(o.note||"")}" placeholder="예: 옥상 북측"></div>
+      </div>`;
+    el.querySelector("[data-del]").onclick = () => { f.outdoors.splice(i,1); autoSave(); renderOutdoors(f); };
+    el.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      o[inp.dataset.f] = inp.value;
+      $("outdoorBadge").textContent = `${f.outdoors.reduce((s,x)=>s+num(x.qty),0)}대`;
+      autoSave();
+    });
+    box.appendChild(el);
+  });
+}
+
+function collectMetaUI(){
+  const f = currentFloor(); if(!f) return;
+  f.building = $("buildingName").value;
+  f.name = $("floorName").value;
+  f.notes = $("floorNotes").value;
+}
+
+function loadFloorUI(){
+  const p = getProject(), f = currentFloor(); if(!p || !f) return;
+  $("wsCompanyTitle").textContent = p.meta.company || "층별 현장 조사";
+  $("buildingName").value = f.building || "본관";
+  $("floorName").value = f.name || "";
+  $("floorNotes").value = f.notes || "";
+  renderFloorItems(f); renderChairs(f); renderFurnitures(f);
+  renderPartitions(f); renderWindows(f); renderCeilwalls(f);
+  renderCeilwalls(f); renderPantries(f); renderToilets(f); renderAcs(f); renderOutdoors(f);
+  $("floorHint").textContent = `${currentFloorIdx+1} / ${p.floors.length}번째 층`;
+  $("prevBtn").disabled = currentFloorIdx === 0;
+  $("saveNextBtn").textContent = currentFloorIdx === p.floors.length - 1 ? "저장 후 한 장 요약서" : "저장 후 다음 층";
+  renderTabs();
+}
+
+/* 3. 요약서 (입력된 항목만 노출, 바닥 개별합계 + 총합계) */
+function renderSummary(){
+  const p = getProject(); if(!p) return;
+  const m = p.meta || {};
+  $("printTitle").textContent = `${m.company || "현장"} 견적 첨부용 청소 범위 안내서`;
+  $("printMeta").textContent = `담당: ${m.manager||"-"} · ${m.phone||"-"} · ${m.address||""}`;
+
+  let waxSum=0, washSum=0, carpSum=0, chairSum=0, pantryCnt=0, tRooms=0, acSum=0, odSum=0;
+  p.floors.forEach(f => {
+    f.floorItems.forEach(x => {
+      if(x.kind==="왁스코팅") waxSum+=num(x.area);
+      else if(x.kind==="바닥세척") washSum+=num(x.area);
+      else if(x.kind==="카페트") carpSum+=num(x.area);
+    });
+    chairSum += f.chairItems.reduce((s,x)=>s+num(x.qty),0);
+    pantryCnt += (f.pantryItems||[]).length;
+    tRooms += f.toilets.length;
+    acSum += f.acs.reduce((s,x)=>s+num(x.qty),0);
+    odSum += f.outdoors.reduce((s,x)=>s+num(x.qty),0);
+  });
+  const floorGrandTotal = waxSum + washSum + carpSum;
+
+  let html = `<p style="margin:0 0 8px"><b>${esc(m.company||"업체명 미입력")}</b> · ${p.floors.length}개 층 · 담당: ${esc(m.manager||"-")} (${esc(m.phone||"-")})<br><span class="muted">주소: ${esc(m.address||"-")} · 조사자: ${esc(m.inspector||"-")}</span></p>`;
+
+  const kpis = [];
+  if(floorGrandTotal>0) kpis.push(["바닥 전체 총합", `${floorGrandTotal}평`, true]);
+  if(waxSum>0) kpis.push(["왁스코팅", `${waxSum}평`]);
+  if(washSum>0) kpis.push(["바닥세척", `${washSum}평`]);
+  if(carpSum>0) kpis.push(["카페트", `${carpSum}평`]);
+  if(chairSum>0) kpis.push(["의자 세척", `${chairSum}개`]);
+  if(pantryCnt>0) kpis.push(["탕비실", `${pantryCnt}곳`]);
+  if(tRooms>0) kpis.push(["화장실", `${tRooms}곳`]);
+  if(acSum>0) kpis.push(["에어컨", `${acSum}대`]);
+  if(odSum>0) kpis.push(["실외기", `${odSum}대`]);
+  if(kpis.length){
+    html += `<div class="summary-kpi">` + kpis.map(k=>`<div class="kpi ${k[2]?"highlight":""}"><small>${esc(k[0])}</small><b>${esc(k[1])}</b></div>`).join("") + `</div>`;
+  }
+
+  // 바닥 표
+  if(floorGrandTotal > 0){
+    html += `<h3>1. 바닥 · 왁스 · 카페트 (개별 합계 + 총합)</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>내역</th><th class="num">왁스</th><th class="num">세척</th><th class="num">카페트</th><th class="num">층 합계</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      if(!f.floorItems.length) return;
+      let fw=0, fs=0, fc=0;
+      const desc = f.floorItems.map(x => {
+        if(x.kind==="왁스코팅") fw+=num(x.area);
+        else if(x.kind==="바닥세척") fs+=num(x.area);
+        else if(x.kind==="카페트") fc+=num(x.area);
+        return `${x.kind} ${num(x.area)}평${x.sub?"("+x.sub+")":""}${x.soil?"[오염:"+x.soil+"]":""}${x.vacant?"[공실]":""}${x.note?" · "+x.note:""}`;
+      }).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(desc)}</td><td class="num">${fw||"-"}</td><td class="num">${fs||"-"}</td><td class="num">${fc||"-"}</td><td class="num"><b>${fw+fs+fc}평</b></td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">전체 총 합계</td><td class="num">${waxSum}평</td><td class="num">${washSum}평</td><td class="num">${carpSum}평</td><td class="num">${floorGrandTotal}평</td></tr></tfoot></table></div>`;
+  }
+
+  // 의자 세척
+  if(chairSum > 0){
+    html += `<h3>2. 의자 세척 (단일 견적)</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>상세 내역</th><th class="num">층 합계</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      if(!f.chairItems.length) return;
+      const s = f.chairItems.reduce((a,x)=>a+num(x.qty),0);
+      const txt = f.chairItems.map(x=>`${x.type||"의자"} ${num(x.qty)}개${x.soil?"(오염:"+x.soil+")":""}${x.note?" · "+x.note:""}`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(txt)}</td><td class="num">${s}개</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계</td><td class="num">${chairSum}개</td></tr></tfoot></table></div>`;
+  }
+
+  // 집기류
+  if(p.floors.some(f=>f.furnitureItems.length)){
+    html += `<h3>3. 일반 집기류</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>상세 내역</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      if(!f.furnitureItems.length) return;
+      const txt = f.furnitureItems.map(x=>`${num(x.area)}평 / 책상 ${num(x.desks)}개 / ${x.scope}${x.note?" · "+x.note:""}`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(txt)}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+  }
+
+  // 파티션
+  const ptGrand = p.floors.reduce((s,f)=>s+f.partitionItems.reduce((a,x)=>a+num(x.s)+num(x.m)+num(x.l),0),0);
+  if(ptGrand > 0){
+    html += `<h3>4. 파티션</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>타입/사이즈 내역</th><th class="num">층 합계</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      if(!f.partitionItems.length) return;
+      const s = f.partitionItems.reduce((a,x)=>a+num(x.s)+num(x.m)+num(x.l),0);
+      const txt = f.partitionItems.map(x=>`${x.type}(S:${num(x.s)}/M:${num(x.m)}/L:${num(x.l)})${x.note?" · "+x.note:""}`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(txt)}</td><td class="num">${s}개</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계</td><td class="num">${ptGrand}개</td></tr></tfoot></table></div>`;
+  }
+
+  // 창문 · 유리
+  const winGrand = p.floors.reduce((s,f)=>s+f.windowItems.reduce((a,x)=>a+num(x.s)+num(x.m)+num(x.l),0),0);
+  if(winGrand > 0){
+    html += `<h3>5. 창문 · 유리 청소</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>청소타입/사이즈 내역</th><th class="num">층 합계</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      if(!f.windowItems.length) return;
+      const s = f.windowItems.reduce((a,x)=>a+num(x.s)+num(x.m)+num(x.l),0);
+      const txt = f.windowItems.map(x=>`${x.type}(S:${num(x.s)}/M:${num(x.m)}/L:${num(x.l)})${x.note?" · "+x.note:""}`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(txt)}</td><td class="num">${s}개</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계</td><td class="num">${winGrand}개</td></tr></tfoot></table></div>`;
+  }
+
+  // 천장 · 벽면
+  if(p.floors.some(f=>f.ceilwallItems.length)){
+    const cwArea = p.floors.reduce((s,f)=>s+f.ceilwallItems.reduce((a,x)=>a+num(x.area),0),0);
+    html += `<h3>6. 천장 · 벽면</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>내역</th><th class="num">면적</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      if(!f.ceilwallItems.length) return;
+      const a = f.ceilwallItems.reduce((s,x)=>s+num(x.area),0);
+      const txt = f.ceilwallItems.map(x=>`${x.target} ${num(x.area)}평${x.note?"("+x.note+")":""}`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(txt)}</td><td class="num">${a}평</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계</td><td class="num">${cwArea}평</td></tr></tfoot></table></div>`;
+  }
+
+  // 6-1) 탕비실
+  if(pantryCnt > 0){
+    let gSink=0, gF2=0, gF4=0, gMw=0;
+    html += `<h3>6-1. 탕비실</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>상세 내역</th><th class="num">싱크대</th><th class="num">2도어</th><th class="num">4도어</th><th class="num">전자레인지</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      const items = f.pantryItems || [];
+      if(!items.length) return;
+      const fs = items.reduce((s,x)=>s+num(x.sink),0);
+      const f2 = items.reduce((s,x)=>s+num(x.fridge2),0);
+      const f4 = items.reduce((s,x)=>s+num(x.fridge4),0);
+      const fm = items.reduce((s,x)=>s+num(x.microwave),0);
+      gSink+=fs; gF2+=f2; gF4+=f4; gMw+=fm;
+      const txt = items.map((x,i)=>`#${i+1}(싱크${num(x.sink)}/2도어${num(x.fridge2)}/4도어${num(x.fridge4)}/전자레인지${num(x.microwave)}${x.note?" · "+x.note:""})`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b> (${items.length}곳)</td><td>${esc(txt)}</td><td class="num">${fs}</td><td class="num">${f2}</td><td class="num">${f4}</td><td class="num">${fm}</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계 (${pantryCnt}곳)</td><td class="num">${gSink}</td><td class="num">${gF2}</td><td class="num">${gF4}</td><td class="num">${gMw}</td></tr></tfoot></table></div>`;
+  }
+
+  // 화장실
+  if(tRooms > 0){
+    let gs=0, gu=0, gb=0;
+    html += `<h3>7. 화장실</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>상세 내역</th><th class="num">대변기</th><th class="num">소변기</th><th class="num">세면대</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      if(!f.toilets.length) return;
+      const fs = f.toilets.reduce((s,t)=>s+num(t.seats),0);
+      const fu = f.toilets.reduce((s,t)=>s+num(t.urinals),0);
+      const fb = f.toilets.reduce((s,t)=>s+num(t.basins),0);
+      gs+=fs; gu+=fu; gb+=fb;
+      const txt = f.toilets.map((t,i)=>`${t.label||t.zone}(${t.zone}: 대${num(t.seats)}/소${num(t.urinals)}/세${num(t.basins)}${t.note?" · "+t.note:""})`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b> (${f.toilets.length}곳)</td><td>${esc(txt)}</td><td class="num">${fs}</td><td class="num">${fu}</td><td class="num">${fb}</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계 (${tRooms}곳)</td><td class="num">${gs}칸</td><td class="num">${gu}개</td><td class="num">${gb}개</td></tr></tfoot></table></div>`;
+  }
+
+  // 에어컨
+  if(acSum > 0){
+    html += `<h3>8. 에어컨 청소</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>기종 · 제조사 · 방식 · 메모</th><th class="num">층 합계</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      const valid = f.acs.filter(a=>num(a.qty)>0);
+      if(!valid.length) return;
+      const s = valid.reduce((a,x)=>a+num(x.qty),0);
+      const txt = valid.map(a=>`${a.type}/${a.brand}/${a.work} ${num(a.qty)}대${a.note?" ["+a.note+"]":""}`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(txt)}</td><td class="num">${s}대</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계</td><td class="num">${acSum}대</td></tr></tfoot></table></div>`;
+  }
+
+  // 실외기
+  if(odSum > 0){
+    html += `<h3>9. 실외기</h3><div class="table-wrap"><table><thead><tr><th>층</th><th>규격별 내역</th><th class="num">층 합계</th></tr></thead><tbody>`;
+    p.floors.forEach(f => {
+      const valid = f.outdoors.filter(o=>num(o.qty)>0);
+      if(!valid.length) return;
+      const s = valid.reduce((a,x)=>a+num(x.qty),0);
+      const txt = valid.map(o=>`${o.size} ${num(o.qty)}대${o.note?" ("+o.note+")":""}`).join(", ");
+      html += `<tr><td><b>${esc(f.building)} ${esc(f.name)}</b></td><td>${esc(txt)}</td><td class="num">${s}대</td></tr>`;
+    });
+    html += `</tbody><tfoot><tr><td colspan="2">총 합계</td><td class="num">${odSum}대</td></tr></tfoot></table></div>`;
+  }
+
+  const notes = p.floors.filter(f => (f.notes||"").trim());
+  if(notes.length){
+    html += `<h3>특이사항</h3>`;
+    notes.forEach(f => html += `<p style="margin:3px 0"><b>${esc(f.building)} ${esc(f.name)}:</b> ${esc(f.notes)}</p>`);
+  }
+  if(!kpis.length && !notes.length){
+    html += `<p class="muted">아직 입력된 항목이 없습니다. 층별 조사에서 각 항목의 <b>+ 추가</b> 버튼을 눌러 기록해 주세요.</p>`;
+  }
+  if(kpis.length){
+    html += `<div style="margin-top:14px;padding:11px 12px;border:1px solid #f47721;background:#fff3ea;border-radius:10px;font-size:12.5px;color:#18324b">
+      <b>안내 사항 (견적서 첨부용)</b><br>
+      본 문서는 이번 견적에 포함되는 <b>청소 작업 범위 및 대상 물량</b>을 현장 조사 기준으로 정리한 자료입니다.<br>
+      <span class="muted">※ 표기된 항목 외 추가 구역·작업 요청 시 별도 협의 후 진행됩니다.<br>헬프클린365 · Tel: 02-592-3650 · Email: helpclean365@naver.com · www.helpclean365.com</span>
+    </div>`;
+  }
+  html += `<div class="print-page-note">※ 2페이지 이상 출력 시 하단 페이지 번호(1/2 등)는 인쇄 설정에서 '머리글 및 바닥글'을 켜면 함께 표시됩니다.</div>`;
+  $("summaryContent").innerHTML = html;
+}
+
+/* 4. 관리자 모드 인원 산출 수식 (사용자 기준 정확히 반영) */
+const roundHalf = v => v <= 0 ? 0 : Math.round(v * 2) / 2;
+
+function calcAcCrew(type, qty){
+  if(qty <= 0) return 0;
+  if(type === "1WAY"){
+    if(qty <= 6) return 2;
+    if(qty <= 18) return 3;
+    if(qty <= 35) return 4;
+    return +(qty / (35 / 4)).toFixed(1);
+  }
+  if(type === "2WAY" || type === "4WAY"){
+    if(qty <= 4) return 2;
+    if(qty <= 10) return 3;
+    if(qty <= 15) return 4;
+    if(qty <= 25) return 5;
+    if(qty <= 35) return 6;
+    return +(qty / (35 / 6)).toFixed(1);
+  }
+  if(type === "스탠드"){
+    if(qty <= 4) return 2;
+    if(qty <= 7) return 3;
+    if(qty <= 10) return 4;
+    return +(qty / (10 / 4)).toFixed(1);
+  }
+  if(type === "삼성 360도"){
+    if(qty <= 6) return 2;
+    if(qty <= 10) return 3;
+    if(qty <= 15) return 4;
+    return +(qty / (15 / 4)).toFixed(1);
+  }
+  if(type === "벽걸이"){
+    if(qty <= 6) return 2;
+    if(qty <= 12) return 3;
+    if(qty <= 20) return 4;
+    return +(qty / (20 / 4)).toFixed(1);
+  }
+  return +(qty / 6).toFixed(1);
+}
+
+function calcWaxVacantCrew(area){
+  if(area <= 0) return 0;
+  if(area <= 80) return 2;
+  if(area <= 150) return 3;
+  if(area <= 220) return 4;
+  return +(4 + (area - 220) / 70).toFixed(1);
+}
+
+function calcOutdoorCrew(qty){
+  if(qty <= 0) return 0;
+  if(qty <= 30) return 2;
+  if(qty <= 50) return 3;
+  if(qty <= 70) return 4;
+  return +(4 + Math.ceil((qty - 70) / 20)).toFixed(1);
+}
+
+function buildAdminLines(p){
+  let waxVac=0, waxOcc=0, wash=0, carp=0, chair=0, furnArea=0, partQty=0;
+  let winFrame=0, winGlass=0, winBoth=0, winHigh=0, cwArea=0, pSink=0, pF2=0, pF4=0, pMw=0, toiletSeats=0, odQty=0;
+  const acMap = {};
+
+  p.floors.forEach(f => {
+    f.floorItems.forEach(x => {
+      const a = num(x.area);
+      if(x.kind==="왁스코팅"){ if(x.vacant) waxVac+=a; else waxOcc+=a; }
+      else if(x.kind==="바닥세척") wash+=a;
+      else if(x.kind==="카페트") carp+=a;
+    });
+    chair += f.chairItems.reduce((s,x)=>s+num(x.qty),0);
+    furnArea += f.furnitureItems.reduce((s,x)=>s+num(x.area),0);
+    partQty += f.partitionItems.reduce((s,x)=>s+num(x.s)+num(x.m)+num(x.l),0);
+    f.windowItems.forEach(x => {
+      const q = num(x.s)+num(x.m)+num(x.l);
+      if(x.type==="창틀만") winFrame+=q;
+      else if(x.type==="유리만") winGlass+=q;
+      else if(x.type==="창틀+유리") winBoth+=q;
+      else if(x.type==="외부유리 고소작업") winHigh+=q;
+    });
+    cwArea += f.ceilwallItems.reduce((s,x)=>s+num(x.area),0);
+    (f.pantryItems||[]).forEach(x => { pSink+=num(x.sink); pF2+=num(x.fridge2); pF4+=num(x.fridge4); pMw+=num(x.microwave); });
+    toiletSeats += f.toilets.reduce((s,t)=>s+num(t.seats),0);
+    f.acs.forEach(a => {
+      const q = num(a.qty); if(q<=0) return;
+      const k = a.type;
+      acMap[k] = (acMap[k]||0) + q;
+    });
+    odQty += f.outdoors.reduce((s,o)=>s+num(o.qty),0);
+  });
+
+  const lines = [];
+  if(waxVac>0) lines.push({ id:"waxVacant", name:"바닥 왁스(공실)", info:`${waxVac}평 (80평 2/150평 3/220평 4명)`, auto:calcWaxVacantCrew(waxVac), rate:DEFAULT_RATES.waxVacant });
+  if(waxOcc>0) lines.push({ id:"waxOcc", name:"바닥 왁스(집기있음)", info:`${waxOcc}평 (1인 35평)`, auto:+(waxOcc/35).toFixed(1), rate:DEFAULT_RATES.waxOcc });
+  if(wash>0) lines.push({ id:"floorwash", name:"바닥 세척", info:`${wash}평 (1인 45평)`, auto:+(wash/45).toFixed(1), rate:DEFAULT_RATES.floorwash });
+  if(carp>0) lines.push({ id:"carpet", name:"카페트 청소", info:`${carp}평 (1인 35평)`, auto:+(carp/35).toFixed(1), rate:DEFAULT_RATES.carpet });
+  if(chair>0) lines.push({ id:"chairWash", name:"의자 세척", info:`${chair}개 (160개 4명 / 1인 40개)`, auto:+(chair/40).toFixed(1), rate:DEFAULT_RATES.chairWash });
+  if(furnArea>0) lines.push({ id:"furniture", name:"일반 집기류", info:`${furnArea}평 (100평당 0.5명)`, auto:+(furnArea/200).toFixed(1), rate:DEFAULT_RATES.furniture });
+  if(partQty>0) lines.push({ id:"partition", name:"파티션(유리 등)", info:`${partQty}장 (10장당 0.5명)`, auto:+(partQty/20).toFixed(1), rate:DEFAULT_RATES.partition });
+  if(winFrame>0) lines.push({ id:"winFrame", name:"창틀만", info:`${winFrame}개 (30개당 1명)`, auto:+(winFrame/30).toFixed(1), rate:DEFAULT_RATES.window });
+  if(winGlass>0) lines.push({ id:"winGlass", name:"유리만", info:`${winGlass}개 (40개당 1명)`, auto:+(winGlass/40).toFixed(1), rate:DEFAULT_RATES.window });
+  if(winBoth>0) lines.push({ id:"winBoth", name:"창틀+유리", info:`${winBoth}개 (20개당 1명)`, auto:+(winBoth/20).toFixed(1), rate:DEFAULT_RATES.window });
+  if(winHigh>0) lines.push({ id:"winHigh", name:"외부유리 고소작업", info:`${winHigh}개 (고소 단가 적용)`, auto:Math.max(2, +(winHigh/15).toFixed(1)), rate:DEFAULT_RATES.windowHigh });
+  if(cwArea>0) lines.push({ id:"ceilwall", name:"천장 · 벽면", info:`${cwArea}평 (200평당 0.5명)`, auto:+(cwArea/400).toFixed(1), rate:DEFAULT_RATES.ceilwall });
+  const pantryHours = pSink*0.5 + pF2*0.75 + (pF4 + pMw*0.5)*1.5;
+  if(pantryHours>0){
+    const pCrew = +(pantryHours / 7.5).toFixed(2);
+    lines.push({ id:"pantry", name:"탕비실", info:`싱크${pSink}/2도어${pF2}/4도어${pF4}+전자레인지${pMw}(1.5h/세트) (약 ${pantryHours.toFixed(1)}h ÷ 7.5h)`, auto:pCrew, rate:DEFAULT_RATES.pantry });
+  }
+  if(toiletSeats>0) lines.push({ id:"toilet", name:"화장실", info:`대변기 ${toiletSeats}칸 (18칸당 1명)`, auto:+(toiletSeats/18).toFixed(1), rate:DEFAULT_RATES.toilet });
+  const acTotalQty = Object.values(acMap).reduce((s,q)=>s+q,0);
+  if(acTotalQty > 0){
+    const acDesc = Object.entries(acMap).map(([t,q])=>`${t} ${q}대`).join(", ");
+    const acCrew = acTotalQty <= 6 ? 2 : acTotalQty <= 12 ? 3 : acTotalQty <= 24 ? 4 : +(acTotalQty / 6).toFixed(1);
+    lines.push({ id:"ac_total", name:"에어컨 (총합)", info:`총 ${acTotalQty}대 [${acDesc}] (24대=4명 / 6대당 1명 기준)`, auto:acCrew, rate:DEFAULT_RATES.ac });
+  }
+  if(odQty>0) lines.push({ id:"outdoor", name:"실외기", info:`${odQty}대 (30/50/70대 기준+20대당 1명)`, auto:calcOutdoorCrew(odQty), rate:DEFAULT_RATES.outdoor });
+  return lines;
+}
+
+function renderAdmin(forceReset){
+  const p = getProject(); if(!p) return;
+  if(!p.admin) p.admin = {};
+  if(!p.admin.workers) p.admin.workers = {};
+  if(!p.admin.rates) p.admin.rates = {};
+  const lines = buildAdminLines(p);
+  const body = $("adminLinesBody"); body.textContent = "";
+
+  if(!lines.length){
+    body.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:16px">현장 조사에 입력된 물량이 없습니다.</td></tr>`;
+  } else {
+    lines.forEach(l => {
+      if(forceReset || p.admin.workers[l.id] === undefined) p.admin.workers[l.id] = roundHalf(l.auto);
+      if(p.admin.rates[l.id] === undefined) p.admin.rates[l.id] = l.rate;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><b>${esc(l.name)}</b></td>
+        <td class="muted">${esc(l.info)}</td>
+        <td class="num">${l.auto.toFixed(1)}명</td>
+        <td class="num"><input class="mini-inp" type="number" min="0" step="0.5" data-wid="${esc(l.id)}" value="${num(p.admin.workers[l.id])}"></td>
+        <td class="num"><input class="rate-inp" type="number" min="0" step="10000" data-rid="${esc(l.id)}" value="${num(p.admin.rates[l.id])}"></td>
+        <td class="num"><b data-sub="${esc(l.id)}">0원</b></td>`;
+      body.appendChild(tr);
+    });
+    body.querySelectorAll("[data-wid]").forEach(inp => inp.oninput = () => {
+      p.admin.workers[inp.dataset.wid] = num(inp.value); autoSave(); updateAdminTotals(lines);
+    });
+    body.querySelectorAll("[data-rid]").forEach(inp => inp.oninput = () => {
+      p.admin.rates[inp.dataset.rid] = num(inp.value); autoSave(); updateAdminTotals(lines);
+    });
+  }
+
+  ["mealRate","chemicalCost","equipmentCost","vehicleCost","otherCost","targetMargin","quotePrice"].forEach(id => {
+    if(p.admin[id] !== undefined) $(id).value = p.admin[id];
+  });
+  updateAdminTotals(lines);
+}
+
+function getTargetMargin(){
+  const raw = Number($("targetMargin")?.value);
+  if(!Number.isFinite(raw)) return 38;
+  return Math.max(0, Math.min(95, raw));
+}
+function calcQuoteByMargin(totalCost, marginPct){
+  if(totalCost <= 0) return 0;
+  const denom = 1 - (marginPct / 100);
+  if(denom <= 0.05) return Math.round(totalCost / 10000) * 10000;
+  return Math.round((totalCost / denom) / 10000) * 10000;
+}
+
+function updateAdminTotals(lines){
+  const p = getProject(); if(!p) return;
+  let autoSum=0, actualSum=0, laborSum=0;
+  lines.forEach(l => {
+    const w = num(p.admin.workers[l.id]);
+    const r = num(p.admin.rates[l.id]);
+    const sub = Math.round(w * r);
+    autoSum += l.auto; actualSum += w; laborSum += sub;
+    const subEl = document.querySelector(`[data-sub="${l.id}"]`);
+    if(subEl) subEl.textContent = sub.toLocaleString()+"원";
+  });
+  const meal = num($("mealRate").value);
+  const mealSum = Math.round(actualSum * meal);
+  const extra = num($("chemicalCost").value)+num($("equipmentCost").value)+num($("vehicleCost").value)+num($("otherCost").value);
+  const totalCost = laborSum + mealSum + extra;
+  const targetMargin = getTargetMargin();
+  let quote = num($("quotePrice").value);
+  const recommendedQuote = calcQuoteByMargin(totalCost, targetMargin);
+  if(quote === 0 && recommendedQuote > 0 && p.admin.quotePrice === undefined){
+    quote = recommendedQuote;
+    $("quotePrice").value = quote;
+  }
+  const profit = quote - totalCost;
+
+  $("admAutoTotal").textContent = autoSum.toFixed(1)+"명";
+  $("admActualTotal").textContent = actualSum+"명";
+  $("admLaborSum").textContent = laborSum.toLocaleString()+"원";
+  $("resWorkersCnt").textContent = actualSum;
+  $("resLabor").textContent = laborSum.toLocaleString()+"원";
+  $("resMeal").textContent = mealSum.toLocaleString()+"원";
+  $("resExtra").textContent = extra.toLocaleString()+"원";
+  $("resTotalCost").textContent = totalCost.toLocaleString()+"원";
+  $("resProfit").textContent = profit.toLocaleString()+"원";
+  $("resMargin").textContent = (quote ? ((profit/quote)*100).toFixed(1) : 0)+"%";
+  const vatAmt = Math.round(quote * 0.1);
+  $("resQuoteSupply").textContent = quote.toLocaleString()+"원";
+  $("resQuoteTax").textContent = vatAmt.toLocaleString()+"원";
+  $("resQuoteVat").textContent = (quote + vatAmt).toLocaleString()+"원";
+}
+
+/* 이벤트 연결 */
+document.querySelectorAll('input[name="building"]').forEach(r => r.addEventListener("change", () => {
+  $("floorCountWrap").classList.toggle("hidden", document.querySelector('input[name="building"]:checked').value !== "multi");
+}));
+$("searchClients").oninput = renderClientList;
+
+$("startBtn").onclick = () => {
+  const company = $("company").value.trim();
+  if(!company){ alert("업체명을 입력해 주세요."); $("company").focus(); return; }
+  const multi = document.querySelector('input[name="building"]:checked').value === "multi";
+  const n = multi ? Math.max(1, Math.min(100, Math.floor(num($("floorCount").value)||1))) : 1;
+  const proj = {
+    id: uid(),
+    meta: { company, manager:$("manager").value.trim(), phone:$("phone").value.trim(), email:$("email").value.trim(), address:$("address").value.trim(), inspector:$("inspector").value.trim(), created:new Date().toISOString() },
+    floors: Array.from({length:n}, (_,i) => newFloor(multi ? `${n-i}층` : "단층")),
+    admin: {}, updatedAt: new Date().toISOString()
+  };
+  clients.push(proj); activeId = proj.id; currentFloorIdx = 0; persistClients();
+  ["company","manager","phone","email","address","inspector"].forEach(id => $(id).value="");
+  loadFloorUI(); showView("view-workspace"); toast("새 현장이 생성되었습니다.");
+};
+
+$("addFloorBtn").onclick = () => {
+  const p = getProject(); if(!p) return; collectMetaUI();
+  p.floors.push(newFloor(`추가 ${p.floors.length+1}층`));
+  currentFloorIdx = p.floors.length - 1; autoSave(); loadFloorUI(); toast("층이 추가되었습니다.");
+};
+$("delFloorBtn").onclick = () => {
+  const p = getProject(); if(!p) return;
+  if(p.floors.length<=1) return alert("최소 1개 층은 남겨두어야 합니다.");
+  if(!confirm(`"${p.floors[currentFloorIdx].name}" 층을 삭제할까요?`)) return;
+  p.floors.splice(currentFloorIdx,1); currentFloorIdx = Math.max(0,currentFloorIdx-1);
+  autoSave(); loadFloorUI(); toast("층을 삭제했습니다.");
+};
+
+// 모든 '+ 추가' 버튼은 unshift()로 맨 위에 생성!
+$("addFloorItemBtn").onclick = () => { const f=currentFloor(); f.floorItems.unshift({kind:"왁스코팅",area:"",sub:"",soil:"",vacant:false,note:""}); autoSave(); renderFloorItems(f); };
+$("addChairBtn").onclick = () => { const f=currentFloor(); f.chairItems.unshift({qty:"",type:"",soil:"",note:""}); autoSave(); renderChairs(f); };
+$("addFurnitureBtn").onclick = () => { const f=currentFloor(); f.furnitureItems.unshift({area:"",desks:"",scope:"공용부만",note:""}); autoSave(); renderFurnitures(f); };
+$("addPartitionBtn").onclick = () => { const f=currentFloor(); f.partitionItems.unshift({type:"유리",s:"",m:"",l:"",note:""}); autoSave(); renderPartitions(f); };
+$("addWindowBtn").onclick = () => { const f=currentFloor(); f.windowItems.unshift({type:"창틀+유리",s:"",m:"",l:"",note:""}); autoSave(); renderWindows(f); };
+$("addCeilwallBtn").onclick = () => { const f=currentFloor(); f.ceilwallItems.unshift({target:"천장",area:"",note:""}); autoSave(); renderCeilwalls(f); };
+$("addPantryBtn").onclick = () => { const f=currentFloor(); if(!f.pantryItems) f.pantryItems=[]; f.pantryItems.unshift({sink:"",fridge2:"",fridge4:"",microwave:"",note:""}); autoSave(); renderPantries(f); };
+$("addToiletBtn").onclick = () => { const f=currentFloor(); f.toilets.unshift({zone:"남자",label:"",seats:"",urinals:"",basins:"",note:""}); autoSave(); renderToilets(f); };
+$("addAcBtn").onclick = () => { const f=currentFloor(); f.acs.unshift({type:"1WAY",brand:"삼성",work:"분해 세척",qty:"1",note:""}); autoSave(); renderAcs(f); };
+$("addOutdoorBtn").onclick = () => { const f=currentFloor(); f.outdoors.unshift({size:"M 중소형",qty:"1",note:""}); autoSave(); renderOutdoors(f); };
+
+["buildingName","floorName","floorNotes"].forEach(id => $(id).addEventListener("input", () => { collectMetaUI(); autoSave(); }));
+
+$("saveBtn").onclick = () => { collectMetaUI(); currentFloor().saved=true; autoSave(); renderTabs(); toast("현재 층을 저장했습니다."); };
+$("prevBtn").onclick = () => { collectMetaUI(); currentFloor().saved=true; autoSave(); currentFloorIdx=Math.max(0,currentFloorIdx-1); loadFloorUI(); };
+$("saveNextBtn").onclick = () => {
+  const p=getProject(); collectMetaUI(); currentFloor().saved=true; autoSave();
+  if(currentFloorIdx<p.floors.length-1){ currentFloorIdx++; loadFloorUI(); } else { renderSummary(); showView("view-summary"); }
+};
+$("summaryBtn").onclick = () => { collectMetaUI(); currentFloor().saved=true; autoSave(); renderSummary(); showView("view-summary"); };
+$("backEdit").onclick = () => { loadFloorUI(); showView("view-workspace"); };
+$("printBtn").onclick = () => { renderSummary(); window.print(); };
+
+$("exportClientHtmlBtn").onclick = () => {
+  const p = getProject(); if(!p) return;
+  renderSummary();
+  const m = p.meta || {};
+  const today = new Date().toISOString().slice(0,10);
+  const bodyHtml = $("summaryContent").innerHTML;
+  const docHtml = `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(m.company||"현장")} 견적 첨부용 청소 범위 안내서 - 헬프클린365</title>
+<style>
+  body{margin:0;background:#f4f6f9;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;color:#17212b;line-height:1.5;padding:20px 12px}
+  .wrap{max-width:860px;margin:auto;background:#fff;border:1px solid #dfe4ea;border-radius:14px;padding:24px;box-shadow:0 4px 16px rgba(24,50,75,.06)}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #f47721;padding-bottom:12px;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+  .brand{font-size:20px;font-weight:900;color:#f47721}
+  .title{font-size:17px;font-weight:800;color:#18324b;text-align:right}
+  .muted{color:#647080;font-size:12px}
+  h3{font-size:14px;margin:16px 0 6px;color:#18324b}
+  .summary-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}
+  .kpi{background:#f8fafc;border:1px solid #dfe4ea;border-radius:10px;padding:10px}
+  .kpi.highlight{background:#fff3ea;border-color:#f47721}
+  .kpi small{display:block;font-size:11px;color:#647080;font-weight:600}
+  .kpi b{font-size:16px;color:#18324b}
+  .table-wrap{overflow-x:auto;margin:6px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{padding:7px 8px;border-bottom:1px solid #dfe4ea;text-align:left;vertical-align:middle}
+  th{background:#f4f6f9;color:#18324b;font-weight:700;white-space:nowrap}
+  tfoot th,tfoot td{background:#fff3ea;font-weight:800;color:#18324b;border-top:2px solid #f47721}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .foot{margin-top:18px;text-align:right;font-size:12px;color:#647080}
+  .print-btn{margin-bottom:12px;text-align:right}
+  .print-btn button{background:#18324b;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+  @page{size:A4 portrait;margin:14mm 12mm 16mm 12mm;@bottom-center{content:counter(page)"/"counter(pages);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:9.5pt;color:#475467}}@page :first{@bottom-center{content:none}}@media print{body{background:#fff;padding:0;font-size:10pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{box-shadow:none;border:0;padding:0;max-width:none}.print-btn{display:none}.top{padding-bottom:6px;margin-bottom:10px;break-after:avoid}.brand{font-size:15pt}.title{font-size:13pt}h3{font-size:10.5pt;margin:10px 0 4px;break-after:avoid}.summary-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;margin:8px 0;break-inside:avoid}.kpi{padding:6px 8px}.kpi small{font-size:8.5pt}.kpi b{font-size:11pt}thead{display:table-header-group}tr{break-inside:avoid}th,td{padding:4px 6px;font-size:9.5pt;line-height:1.3;border:1px solid #cbd5e1}.foot{margin-top:10px;font-size:9pt}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="print-btn"><button onclick="window.print()">인쇄 / PDF 저장</button></div>
+  <div class="top">
+    <div>
+      <div class="brand">헬프클린365</div>
+      <div class="muted">Tel: 02-592-3650 · helpclean365@naver.com · www.helpclean365.com</div>
+    </div>
+    <div class="title">견적 첨부용 청소 범위 안내서<div class="muted">작성일: ${today}</div></div>
+  </div>
+  ${bodyHtml}
+  <div class="foot">확인 후 문의 사항이 있으시면 언제든 회신 부탁드립니다.</div>
+</div>
+</body>
+</html>`;
+  const blob = new Blob([docHtml], {type:"text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  const safeName = (m.company || "현장").replace(/[\\/:*?"<>|]/g, "_");
+  a.download = `${safeName}_청소범위안내서_${today}.html`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("고객 첨부용 안내서(HTML)를 저장했습니다.");
+};
+$("copySummaryBtn").onclick = () => navigator.clipboard.writeText($("summaryContent").innerText).then(()=>toast("요약 텍스트를 복사했습니다.")).catch(()=>alert("복사 실패"));
+$("adminBtn").onclick = () => { renderAdmin(false); showView("view-admin"); };
+$("backSummaryFromAdmin").onclick = () => { renderSummary(); showView("view-summary"); };
+$("resetAutoWorkersBtn").onclick = () => { renderAdmin(true); autoSave(); toast("자동 산출 인원으로 초기화했습니다."); };
+$("autoQuoteBtn").onclick = () => {
+  const p = getProject(); if(!p) return;
+  const lines = buildAdminLines(p);
+  let laborSum=0, actualSum=0;
+  lines.forEach(l => { const w=num(p.admin.workers[l.id]); const r=num(p.admin.rates[l.id]); actualSum+=w; laborSum+=Math.round(w*r); });
+  const mealSum = Math.round(actualSum * num($("mealRate").value));
+  const extra = num($("chemicalCost").value)+num($("equipmentCost").value)+num($("vehicleCost").value)+num($("otherCost").value);
+  const totalCost = laborSum + mealSum + extra;
+  const targetMargin = getTargetMargin();
+  const rec = calcQuoteByMargin(totalCost, targetMargin);
+  $("quotePrice").value = rec; p.admin.quotePrice = rec; p.admin.targetMargin = targetMargin; autoSave(); updateAdminTotals(lines);
+  toast(`마진율 ${targetMargin}% 기준 견적가(${rec.toLocaleString()}원)를 적용했습니다.`);
+};
+["mealRate","chemicalCost","equipmentCost","vehicleCost","otherCost","targetMargin","quotePrice"].forEach(id => $(id).addEventListener("input", () => {
+  const p=getProject(); if(!p) return; p.admin[id]=$(id).value; autoSave(); updateAdminTotals(buildAdminLines(p));
+}));
+$("saveAdminBtn").onclick = () => { autoSave(); toast("원가 설정을 저장했습니다."); };
+$("printQuoteBtn").onclick = () => { window.print(); };
+
+$("homeFoot").onclick = () => { if(getProject()){ collectMetaUI(); autoSave(); } renderClientList(); showView("view-home"); };
+$("workFoot").onclick = () => { if(!getProject()) return toast("먼저 고객사를 선택해 주세요."); loadFloorUI(); showView("view-workspace"); };
+$("summaryFoot").onclick = () => { if(!getProject()) return toast("먼저 고객사를 선택해 주세요."); collectMetaUI(); autoSave(); renderSummary(); showView("view-summary"); };
+$("saveFoot").onclick = () => { if(!getProject()) return toast("저장할 현장이 없습니다."); collectMetaUI(); currentFloor().saved=true; autoSave(); renderTabs(); toast("저장 완료!"); };
+
+$("exportAllBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(clients,null,2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download = `helpclean365_현장데이터_${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+};
+$("importAllBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = e => {
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(r.result);
+      if(!Array.isArray(data)) return alert("올바른 백업 파일이 아닙니다.");
+      clients = data; persistClients(); renderClientList(); toast(`${data.length}개 업체를 불러왔습니다.`);
+    } catch(_){ alert("파일을 읽는 중 오류가 발생했습니다."); }
+  };
+  r.readAsText(file);
+};
+
+loadClients(); renderClientList(); showView("view-home");
+if("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
